@@ -3027,3 +3027,302 @@ body::after {
 .entrance-screen {
   display: none !important;
 }
+
+
+/* =========================================
+   BUYER-READY FIXES — 18 DEC 2026
+   These final rules intentionally override
+   earlier experimental styles above.
+========================================= */
+
+html {
+  scroll-padding-top: 112px;
+}
+
+body {
+  font-family: var(--font-manrope), Arial, Helvetica, sans-serif;
+}
+
+.navbar {
+  padding: 14px 5vw;
+  background: rgba(42, 15, 20, 0.96);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+}
+
+.navbar-scrolled {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  background: rgba(42, 15, 20, 0.98);
+}
+
+.logo {
+  width: 122px;
+}
+
+.secondary-button {
+  border-width: 1px;
+}
+
+.hero-title {
+  max-width: 900px;
+  font-size: clamp(44px, 5.4vw, 76px);
+}
+
+.hero-description {
+  color: rgba(246, 239, 228, 0.8);
+}
+
+.hero-trust {
+  color: rgba(246, 239, 228, 0.72);
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.hero-trust span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-trust span::before {
+  content: "";
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--champagne);
+}
+
+.hero .hero-visual .hero-card {
+  right: 5% !important;
+  bottom: 64px !important;
+}
+
+.trust-strip span,
+.trust-item span {
+  color: rgba(246, 239, 228, 0.68);
+}
+
+.about-grid p,
+.section-heading > p,
+.contact-info > p {
+  color: rgba(42, 15, 20, 0.72);
+}
+
+.trust-list {
+  display: grid;
+  gap: 12px;
+  margin: 30px 0;
+  padding: 0;
+  list-style: none;
+  color: rgba(42, 15, 20, 0.82);
+  line-height: 1.6;
+}
+
+.trust-list li {
+  position: relative;
+  padding-left: 26px;
+}
+
+.trust-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--burgundy);
+  font-weight: 800;
+}
+
+.product-card {
+  min-height: 440px;
+}
+
+.product-content p {
+  color: rgba(246, 239, 228, 0.78);
+  font-size: 13px;
+}
+
+.product-content .product-examples {
+  margin-top: 14px;
+  color: rgba(246, 239, 228, 0.88);
+}
+
+.product-examples strong {
+  color: var(--champagne);
+}
+
+.process-card h3 {
+  color: var(--ivory);
+}
+
+.process-card p {
+  color: rgba(246, 239, 228, 0.72);
+}
+
+.contact-details strong a {
+  color: var(--burgundy);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form-field {
+  display: grid;
+  gap: 8px;
+  color: rgba(42, 15, 20, 0.78);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.contact-form select {
+  width: 100%;
+  border: 1px solid rgba(42, 15, 20, 0.1);
+  border-radius: 12px;
+  outline: none;
+  background: #f7eee3;
+  padding: 16px;
+  color: var(--burgundy-dark);
+  font: inherit;
+  font-size: 13px;
+  transition: border-color 0.3s ease;
+}
+
+.contact-form select:focus {
+  border-color: var(--burgundy);
+}
+
+.contact-form > small {
+  color: rgba(42, 15, 20, 0.62);
+  font-size: 11px;
+}
+
+.contact-form > small a {
+  color: var(--burgundy);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form-status {
+  margin: 0;
+  border: 1px solid rgba(107, 19, 35, 0.2);
+  border-radius: 12px;
+  background: rgba(107, 19, 35, 0.06);
+  padding: 14px 16px;
+  color: var(--burgundy-dark);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.market-section {
+  min-height: auto;
+  padding: 110px 7vw;
+}
+
+.market-section .global-globe-heading {
+  margin-bottom: 38px;
+}
+
+.footer-logo {
+  width: 132px;
+  height: auto;
+}
+
+.footer p,
+.footer-column p,
+.footer-column a {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.copyright {
+  color: rgba(255, 255, 255, 0.68);
+}
+
+.floating-whatsapp {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 1px solid rgba(42, 15, 20, 0.18);
+  border-radius: 999px;
+  background: #25d366;
+  color: #102018;
+  padding: 12px 20px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.28);
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.floating-whatsapp:hover {
+  transform: translateY(-2px);
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(217, 180, 138, 0.9);
+  outline-offset: 3px;
+}
+
+@media (max-width: 800px) {
+  html {
+    scroll-padding-top: 132px;
+  }
+
+  .navbar {
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    padding: 12px 5vw;
+  }
+
+  .logo {
+    width: 104px;
+  }
+
+  .desktop-nav {
+    order: 3;
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    gap: 14px;
+    padding-top: 2px;
+  }
+
+  .desktop-nav a {
+    font-size: 12px;
+    white-space: nowrap;
+  }
+
+  .nav-button {
+    margin-left: auto;
+    padding: 10px 14px;
+    font-size: 11px;
+  }
+
+  .hero {
+    padding-top: 155px;
+  }
+
+  .hero-title {
+    font-size: clamp(40px, 11.5vw, 58px);
+  }
+
+  .product-card {
+    min-height: 390px;
+  }
+
+  .market-section {
+    padding: 80px 6vw;
+  }
+
+  .floating-whatsapp {
+    right: 14px;
+    bottom: 14px;
+    min-height: 44px;
+    padding: 10px 16px;
+  }
+}

@@ -2,117 +2,100 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { useRef } from "react";
-import GlobalTradeGlobe from "./components/GlobalTradeGlobe";
-import FloatingExportProducts from "./components/FloatingExportProducts";
-import ZowexoEntrance from "./components/ZowexoEntrance";
+
+const WHATSAPP_NUMBER = "918089478135";
+const BUSINESS_EMAIL = "zowexoglobal@gmail.com";
 
 const products = [
   {
     name: "Spices",
-    text: "Quality spices sourced according to your required specifications.",
+    text: "Spices sourced and checked against the grade, packing and quantity you require.",
+    examples: "Black pepper · Turmeric · Dry ginger · Red chilli · Cardamom",
     image:
       "https://images.unsplash.com/photo-1596040033229-a9821ebd058d?auto=format&fit=crop&w=1200&q=85",
   },
   {
     name: "Fresh Vegetables",
-    text: "Fresh produce selected around your quality and quantity requirements.",
+    text: "Fresh vegetables selected for export quality, packing and destination requirements.",
+    examples: "Green chilli · Okra · Drumstick · Onion",
     image:
       "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85",
   },
   {
     name: "Fresh Fruits",
-    text: "Fruit sourcing tailored to your destination, quality and packing needs.",
+    text: "Seasonal fruits sourced around variety, ripeness, packing and transit time.",
+    examples: "Banana · Pineapple · Mango in season",
     image:
       "https://images.unsplash.com/photo-1610832958506-aa56368176cf?auto=format&fit=crop&w=1200&q=85",
   },
 ];
 
 const process = [
-  ["01", "Tell us what you need", "Share your product, quantity, specifications and destination."],
-  ["02", "We source", "We explore suitable sourcing options around your requirements."],
-  ["03", "We coordinate", "Quality, packing and export requirements are coordinated with clarity."],
-  ["04", "We export", "Once approved, we coordinate the shipment towards your destination."],
+  [
+    "01",
+    "Tell us what you need",
+    "Share the product, quantity, packing preference and destination port.",
+  ],
+  [
+    "02",
+    "We source and check",
+    "We confirm availability, grade and price with suitable suppliers.",
+  ],
+  [
+    "03",
+    "We confirm the order",
+    "Quotation, packing, timeline and payment terms are agreed in writing before dispatch.",
+  ],
+  [
+    "04",
+    "We pack and export",
+    "Documentation and shipment are coordinated to your destination port.",
+  ],
 ];
 
 export default function Home() {
-
-  useEffect(() => {
-  
-
-  /* =========================================
-     SCROLL REVEAL
-     ========================================= */
-
-  const revealElements =
-    document.querySelectorAll<HTMLElement>("[data-reveal]");
-
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("is-visible");
-        }
-      });
-    },
-    {
-      threshold: 0.15,
-    }
-  );
-
-  revealElements.forEach((element) => {
-    revealObserver.observe(element);
-  });
-
-  
-
-  /* =========================================
-     CLEANUP
-     ========================================= */
-
-  return () => {
-    
-
-    revealObserver.disconnect();
-
-    
-  };
-}, []);
-
-  
-
-  const cardRef = useRef<HTMLDivElement>(null);
-
-const handleCardMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-  const card = cardRef.current;
-
-  if (!card) return;
-
-  const rect = card.getBoundingClientRect();
-
-  const x = e.clientX - rect.left;
-  const y = e.clientY - rect.top;
-
-  card.style.setProperty("--mouse-x", `${x}px`);
-  card.style.setProperty("--mouse-y", `${y}px`);
-};
-
-const handleCardMouseLeave = () => {
-  const card = cardRef.current;
-
-  if (!card) return;
-
-  card.style.setProperty("--mouse-x", "50%");
-  card.style.setProperty("--mouse-y", "50%");
-};
-
   const [scrolled, setScrolled] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState("Spices");
+  const [enquiryOpened, setEnquiryOpened] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", onScroll);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const handleEnquirySubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const formData = new FormData(event.currentTarget);
+    const value = (name: string) => String(formData.get(name) ?? "").trim();
+
+    const lines = [
+      "Hello Zowexo Global, I would like to request a quotation.",
+      "",
+      `Name: ${value("name")}`,
+      `Company: ${value("company")}`,
+      `Business email: ${value("email")}`,
+      `WhatsApp: ${value("whatsapp")}`,
+      `Country: ${value("country")}`,
+      `Product category: ${value("category")}`,
+      `Product / specification: ${value("product")}`,
+      `Quantity: ${value("quantity")}`,
+      `Destination port: ${value("destinationPort")}`,
+      `Packing preference: ${value("packing")}`,
+      `Required timeline: ${value("timeline")}`,
+      "",
+      `Message: ${value("message")}`,
+    ].filter((line) => !line.endsWith(": "));
+
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+      lines.join("\n"),
+    )}`;
+
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    setEnquiryOpened(true);
+  };
 
   return (
     <main className="zowexo-site">
@@ -121,20 +104,24 @@ const handleCardMouseLeave = () => {
         dangerouslySetInnerHTML={{
           __html: JSON.stringify({
             "@context": "https://schema.org",
-            "@type": "WebSite",
+            "@type": "Organization",
             name: "Zowexo Global",
-            alternateName: "Zowexo",
             url: "https://www.zowexoglobal.com/",
+            email: BUSINESS_EMAIL,
+            telephone: "+91-80894-78135",
+            address: {
+              "@type": "PostalAddress",
+              addressLocality: "Wayanad",
+              addressRegion: "Kerala",
+              addressCountry: "IN",
+            },
+            sameAs: ["https://instagram.com/zowexo_global"],
           }),
         }}
       />
-      <ZowexoEntrance />
-      
 
-      <FloatingExportProducts />
-      {/* NAVBAR */}
       <header className={`navbar ${scrolled ? "navbar-scrolled" : ""}`}>
-        <a href="#home" className="brand">
+        <a href="#home" className="brand" aria-label="Zowexo Global home">
           <Image
             src="/NEWLOGO1.PNG"
             alt="Zowexo Global"
@@ -145,7 +132,7 @@ const handleCardMouseLeave = () => {
           />
         </a>
 
-        <nav className="desktop-nav">
+        <nav className="desktop-nav" aria-label="Main navigation">
           <a href="#about">About</a>
           <a href="#products">Products</a>
           <a href="#process">How We Work</a>
@@ -157,209 +144,135 @@ const handleCardMouseLeave = () => {
         </a>
       </header>
 
-      {/* HERO */}
       <section id="home" className="hero">
-<div className="zowexo-premium-shipping-line" aria-hidden="true">
-  <span className="shipping-line-pulse"></span>
-</div>
-
-
-        <div className="zowexo-shipping-animation" aria-hidden="true">
-  <div className="shipping-track-line"></div>
-
-  <div className="shipping-ship">
-    <span className="ship-container"></span>
-    <span className="ship-container"></span>
-    <span className="ship-container"></span>
-  </div>
-</div>
-
-<div className="zowexo-trade-network" aria-hidden="true">
-  <div className="trade-network-node supplier-node">
-    <span className="network-dot"></span>
-    <span>Supplier</span>
-  </div>
-
-  <div className="trade-network-line">
-    <span className="network-light"></span>
-  </div>
-
-  <div className="trade-network-node zowexo-node">
-    <span className="network-dot"></span>
-    <span>ZOWEXO</span>
-  </div>
-
-  <div className="trade-network-line">
-    <span className="network-light"></span>
-  </div>
-
-  <div className="trade-network-node buyer-node">
-    <span className="network-dot"></span>
-    <span>Global Buyer</span>
-  </div>
-</div>
-
-        <div className="zowexo-trade-background" aria-hidden="true">
-  <div className="zowexo-trade-route route-a">
-    <span className="zowexo-trade-light"></span>
-  </div>
-
-  <div className="zowexo-trade-route route-b">
-    <span className="zowexo-trade-light"></span>
-  </div>
-
-  <span className="zowexo-trade-point trade-point-a"></span>
-  <span className="zowexo-trade-point trade-point-b"></span>
-  <span className="zowexo-trade-point trade-point-c"></span>
-</div>
-
-        <div className="hero-glow hero-glow-one" />
-        <div className="hero-glow hero-glow-two" />
+        <div className="hero-glow hero-glow-one" aria-hidden="true" />
+        <div className="hero-glow hero-glow-two" aria-hidden="true" />
 
         <div className="hero-content">
           <div className="eyebrow reveal">
-            GLOBAL SOURCING • IMPORT • EXPORT
+            MERCHANT EXPORTER · WAYANAD, KERALA, INDIA
           </div>
 
-          <p className="hero-brand-name">Zowexo Global</p>
           <h1 className="hero-title reveal reveal-delay-1">
-            Your requirement.
-            <span> Our global reach.</span>
+            Fresh vegetables, fruits <span>&amp; spices from Kerala, India</span>
           </h1>
 
           <p className="hero-description reveal reveal-delay-2">
-            Zowexo Global connects international buyers with products sourced
-            around their exact requirements — from spices and fresh produce to
-            custom sourcing needs.
+            Zowexo Global sources produce and spices from growers and suppliers
+            in Kerala and coordinates grading, packing and export documentation
+            for international buyers. Tell us the product, quantity and
+            destination port — we will confirm availability, packing options
+            and a quotation.
           </p>
 
           <div className="hero-actions reveal reveal-delay-3">
             <a href="#contact" className="primary-button">
-              Discuss Your Requirement
-              <span>→</span>
+              Request a Quote <span aria-hidden="true">→</span>
             </a>
-
-            <a href="#products" className="secondary-button">
-              Explore Products
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+                "Hello Zowexo Global, I would like to enquire about an export order.",
+              )}`}
+              className="secondary-button"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Chat on WhatsApp
             </a>
           </div>
 
-         <div className="hero-trust reveal reveal-delay-4 flex flex-wrap items-center gap-x-6 gap-y-2">
-  <span className="inline-flex items-center gap-2 cursor-pointer transition-all duration-500 ease-out hover:scale-[1.06] hover:text-white hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.35)]">
-    <span className="text-[0.6em]">•</span>
-    Requirement-led sourcing
-  </span>
-
-  <span className="inline-flex items-center gap-2 cursor-pointer transition-all duration-500 ease-out hover:scale-[1.06] hover:text-white hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.35)]">
-    <span className="text-[0.6em]">•</span>
-    Global export coordination
-  </span>
-
-  <span className="inline-flex items-center gap-2 cursor-pointer transition-all duration-500 ease-out hover:scale-[1.06] hover:text-white hover:drop-shadow-[0_0_6px_rgba(255,255,255,0.35)]">
-    <span className="text-[0.6em]">•</span>
-    Buyer focused
-  </span>
-</div>
+          <div className="hero-trust reveal reveal-delay-4">
+            <span>GST &amp; MSME registered</span>
+            <span>Based in Wayanad, Kerala</span>
+            <span>Specifications confirmed before dispatch</span>
+          </div>
         </div>
 
-        <div className="hero-visual">
+        <div className="hero-visual" aria-hidden="true">
           <div className="hero-image" />
-          <div className="hero-image-overlay" />
-          <div className="hero-image-reveal" />
-
-          <div
-  ref={cardRef}
-  className="hero-card"
-  onMouseMove={handleCardMouseMove}
-  onMouseLeave={handleCardMouseLeave}
->
+          <div className="hero-card">
             <small>ZOWEXO GLOBAL</small>
-            <strong className="hero-text-reveal title">
-  Sourcing beyond borders.
-</strong>
-            <span className="hero-text-reveal description">
-  Built around your requirements.
-</span>
+            <strong>Merchant exporter</strong>
+            <span>Wayanad, Kerala, India</span>
+            <span>Vegetables · Fruits · Spices</span>
           </div>
         </div>
+      </section>
 
-        <div className="scroll-indicator">
-          <span />
-          Scroll to explore
+      <section className="trust-strip" aria-label="Business highlights">
+        <div className="trust-item">
+          <strong>Wayanad, Kerala</strong>
+          <span>Merchant exporter based in India</span>
+        </div>
+        <div className="trust-item">
+          <strong>GST &amp; MSME</strong>
+          <span>Registered Indian business</span>
+        </div>
+        <div className="trust-item">
+          <strong>Clear specifications</strong>
+          <span>Grade, packing and quantity agreed first</span>
+        </div>
+        <div className="trust-item">
+          <strong>Quote before dispatch</strong>
+          <span>Price and timeline confirmed in writing</span>
         </div>
       </section>
 
-      {/* TRUST STRIP */}
-      <section className="trust-strip">
-       <div className="trust-item">
-  <strong>Buyer First</strong>
-  <span>Requirements come first</span>
-</div>
-
-<div className="trust-item">
-  <strong>Flexible Sourcing</strong>
-  <span>Built around your needs</span>
-</div>
-
-<div className="trust-item">
-  <strong>Quality Focus</strong>
-  <span>Specifications matter</span>
-</div>
-
-<div className="trust-item">
-  <strong>Global Reach</strong>
-  <span>Export coordination</span>
-</div>
-      </section>
-
-      {/* ABOUT */}
       <section id="about" className="about-section">
-        <div className="section-label">WHY ZOWEXO GLOBAL</div>
+        <div className="section-label dark">ABOUT ZOWEXO GLOBAL</div>
 
         <div className="about-grid">
           <div>
             <h2>
-              More than a supplier.
+              A Kerala merchant exporter,
               <br />
-              <span>A sourcing partner.</span>
+              <span>built for clear trade.</span>
             </h2>
           </div>
 
           <div>
             <p>
-              International buyers often need more than a product catalogue.
-              They need someone who understands their specifications,
-              quantities, quality expectations, packaging and destination.
+              Zowexo Global is a merchant exporter based in Wayanad, Kerala,
+              India, led by Niyas M. We buy from growers and suppliers,
+              coordinate quality checks, grading and packing, and arrange
+              export documentation and shipment to the buyer&apos;s destination
+              port.
+            </p>
+            <p>
+              We would rather confirm a smaller order properly than promise a
+              larger one we cannot fulfil. Availability, specifications,
+              packing, price and timeline are confirmed before dispatch.
             </p>
 
-            <p>
-              Zowexo Global works around that requirement. Tell us what you
-              need, and we work on sourcing and coordinating the export
-              journey.
-            </p>
+            <ul className="trust-list">
+              <li>Legal business based in Wayanad, Kerala, India</li>
+              <li>GST-registered and MSME/Udyam-registered</li>
+              <li>Direct contact with Niyas M for business enquiries</li>
+              <li>Product specifications and packing agreed in writing</li>
+            </ul>
 
             <a href="#contact" className="text-link">
-              Talk to our team <span>→</span>
+              Talk to us <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
       </section>
 
-      {/* PRODUCTS */}
       <section id="products" className="products-section">
         <div className="section-heading">
           <div>
-            <div className="section-label dark">WHAT WE SOURCE</div>
+            <div className="section-label dark">WHAT WE EXPORT</div>
             <h2>
-              Products that match
+              Vegetables, fruits
               <br />
-              <span>your requirements.</span>
+              <span>and spices.</span>
             </h2>
           </div>
 
           <p>
-            Our range is flexible. If you don't see what you need, simply tell
-            us what you're looking for.
+            Send the product, grade, quantity, packing preference and
+            destination port. We will confirm current availability, minimum
+            order quantity and a quotation before you commit.
           </p>
         </div>
 
@@ -373,40 +286,53 @@ const handleCardMouseLeave = () => {
               <div
                 className="product-image"
                 style={{ backgroundImage: `url(${product.image})` }}
+                aria-hidden="true"
               />
-
-              <div className="product-overlay" />
+              <div className="product-overlay" aria-hidden="true" />
 
               <div className="product-content">
                 <span>0{index + 1}</span>
                 <h3>{product.name}</h3>
                 <p>{product.text}</p>
-                <a href="#contact">Enquire →</a>
+                <p className="product-examples">
+                  <strong>Enquiry examples:</strong> {product.examples}
+                </p>
+                <a
+                  href="#contact"
+                  onClick={() => setSelectedCategory(product.name)}
+                >
+                  Enquire about {product.name.toLowerCase()}{" "}
+                  <span aria-hidden="true">→</span>
+                </a>
               </div>
             </article>
           ))}
 
           <article className="product-card custom-card">
-            <div className="custom-symbol">+</div>
-
+            <div className="custom-symbol" aria-hidden="true">
+              +
+            </div>
             <div className="product-content">
               <span>04</span>
-              <h3>Something else?</h3>
+              <h3>Specific grade or pack?</h3>
               <p>
-                Tell us what product you need. We can explore sourcing options
-                based on your requirements.
+                Share the specification you need. We will check sourcing
+                availability and confirm honestly before quoting.
               </p>
-              <a href="#contact">Send your requirement →</a>
+              <a
+                href="#contact"
+                onClick={() => setSelectedCategory("Specific requirement")}
+              >
+                Send your specification <span aria-hidden="true">→</span>
+              </a>
             </div>
           </article>
         </div>
       </section>
 
-      {/* PROCESS */}
       <section id="process" className="process-section">
         <div className="process-header">
           <div className="section-label">HOW WE WORK</div>
-
           <h2>
             Simple process.
             <br />
@@ -416,216 +342,273 @@ const handleCardMouseLeave = () => {
 
         <div className="process-grid">
           {process.map(([number, title, text]) => (
-            <div className="process-card" key={number}>
+            <article className="process-card" key={number}>
               <div className="process-number">{number}</div>
-              <div className="process-line" />
+              <div className="process-line" aria-hidden="true" />
               <h3>{title}</h3>
               <p>{text}</p>
-            </div>
+            </article>
           ))}
         </div>
       </section>
 
-      {/* CTA */}
       <section className="cta-section">
-        <div className="cta-orbit orbit-one" />
-        <div className="cta-orbit orbit-two" />
-
         <div className="cta-content">
-          <div className="section-label">LET'S START A CONVERSATION</div>
-
+          <div className="section-label">REQUEST A QUOTATION</div>
           <h2>
-            Looking for a product?
+            Looking for produce or spices
             <br />
-            <span>Tell us what you need.</span>
+            <span>from Kerala?</span>
           </h2>
-
           <p>
-            Share your product requirements, quantity and destination. Our team
-            can explore the sourcing possibilities for you.
+            Share your product, quantity, packing preference and destination
+            port. We will check availability and reply with the next steps.
           </p>
-
           <a href="#contact" className="primary-button light">
-            Request a Quote
-            <span>→</span>
+            Request a Quote <span aria-hidden="true">→</span>
           </a>
         </div>
       </section>
 
-      {/* CONTACT */}
       <section id="contact" className="contact-section">
         <div className="contact-info">
           <div className="section-label dark">CONTACT ZOWEXO GLOBAL</div>
-
           <h2>
             Tell us what
             <br />
             <span>you need.</span>
           </h2>
-
           <p>
-            Whether you need spices, fresh produce or a product that isn't
-            listed on our website, send us your requirement.
+            Complete the form and it will open WhatsApp with your enquiry
+            already written. You can review it before pressing send there.
           </p>
 
           <div className="contact-details">
             <div>
-              <small>EMAIL</small>
-              <strong>NIYAS M</strong>
-              <strong>zowexoglobal@gmail.com</strong>
+              <small>BUSINESS CONTACT</small>
+              <strong>Niyas M</strong>
+              <strong>Wayanad, Kerala, India</strong>
             </div>
-
+            <div>
+              <small>PHONE / WHATSAPP</small>
+              <strong>
+                <a href={`tel:+${WHATSAPP_NUMBER}`}>+91 80894 78135</a>
+              </strong>
+            </div>
+            <div>
+              <small>EMAIL</small>
+              <strong>
+                <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>
+              </strong>
+            </div>
             <div>
               <small>BUSINESS ENQUIRIES</small>
-              <strong>International Buyers & Importers</strong>
+              <strong>International buyers and importers</strong>
             </div>
           </div>
         </div>
 
-        <div className="contact-form">
+        <form className="contact-form" onSubmit={handleEnquirySubmit}>
           <div className="form-row">
-            <input placeholder="Your name" />
-            <input placeholder="Company name" />
+            <label className="form-field">
+              <span>Your name *</span>
+              <input name="name" autoComplete="name" required />
+            </label>
+            <label className="form-field">
+              <span>Company name</span>
+              <input name="company" autoComplete="organization" />
+            </label>
           </div>
 
-          <input placeholder="Business email" />
+          <div className="form-row">
+            <label className="form-field">
+              <span>Business email *</span>
+              <input name="email" type="email" autoComplete="email" required />
+            </label>
+            <label className="form-field">
+              <span>WhatsApp number</span>
+              <input name="whatsapp" type="tel" autoComplete="tel" />
+            </label>
+          </div>
 
-          <input placeholder="Country" />
+          <div className="form-row">
+            <label className="form-field">
+              <span>Country *</span>
+              <input name="country" autoComplete="country-name" required />
+            </label>
+            <label className="form-field">
+              <span>Product category *</span>
+              <select
+                name="category"
+                value={selectedCategory}
+                onChange={(event) => setSelectedCategory(event.target.value)}
+                required
+              >
+                <option>Spices</option>
+                <option>Fresh Vegetables</option>
+                <option>Fresh Fruits</option>
+                <option>Specific requirement</option>
+              </select>
+            </label>
+          </div>
 
-          <textarea
-            rows={6}
-            placeholder="Tell us what product you are looking for, quantity, specifications, destination..."
-          />
+          <div className="form-row">
+            <label className="form-field">
+              <span>Product / specification *</span>
+              <input
+                name="product"
+                placeholder="Example: turmeric fingers, export grade"
+                required
+              />
+            </label>
+            <label className="form-field">
+              <span>Quantity *</span>
+              <input name="quantity" placeholder="Example: 1,000 kg" required />
+            </label>
+          </div>
 
-          <button>
-            Send Requirement
-            <span>→</span>
+          <div className="form-row">
+            <label className="form-field">
+              <span>Destination port *</span>
+              <input
+                name="destinationPort"
+                placeholder="Example: Jebel Ali, UAE"
+                required
+              />
+            </label>
+            <label className="form-field">
+              <span>Packing preference</span>
+              <input name="packing" placeholder="Example: 25 kg bags" />
+            </label>
+          </div>
+
+          <label className="form-field">
+            <span>Required timeline</span>
+            <input name="timeline" placeholder="Example: shipment within 3 weeks" />
+          </label>
+
+          <label className="form-field">
+            <span>Message</span>
+            <textarea
+              name="message"
+              rows={5}
+              placeholder="Anything else we should know about grade, quality, documents or delivery?"
+            />
+          </label>
+
+          <button type="submit">
+            Send enquiry via WhatsApp <span aria-hidden="true">→</span>
           </button>
 
+          {enquiryOpened ? (
+            <p className="form-status" role="status">
+              WhatsApp should now be open with your enquiry. Please review it
+              and press send there to complete your enquiry.
+            </p>
+          ) : null}
+
           <small>
-            We use your information only to respond to your business enquiry.
+            This website does not store your form details. The form opens
+            WhatsApp so you can review and send the enquiry yourself. You can
+            also email us at{" "}
+            <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>.
           </small>
+        </form>
+      </section>
+
+      <section className="global-globe-section market-section">
+        <div className="global-globe-heading">
+          <span>ZOWEXO GLOBAL</span>
+          <h2>
+            Based in Wayanad.
+            <br />
+            <strong>Open to international enquiries.</strong>
+          </h2>
+          <p>
+            We focus on clear specifications, honest availability checks and
+            written quotations for vegetables, fruits and spices from Kerala,
+            India.
+          </p>
+        </div>
+
+        <div className="global-globe-regions" aria-label="Business location">
+          <span>WAYANAD</span>
+          <i aria-hidden="true">•</i>
+          <span>KERALA</span>
+          <i aria-hidden="true">•</i>
+          <span>INDIA</span>
         </div>
       </section>
 
-      {/* GLOBAL TRADE GLOBE */}
-<section className="global-globe-section">
-  <div className="global-globe-heading">
-    <span> ZOWEXO GLOBAL NETWORK </span>
+      <footer className="footer">
+        <div className="footer-column footer-company">
+          <div className="footer-logo-wrap">
+            <Image
+              src="/NEWLOGO.PNG"
+              alt="Zowexo Global"
+              width={180}
+              height={180}
+              className="footer-logo"
+            />
+          </div>
+          <p>Merchant exporter of vegetables, fruits and spices.</p>
+          <p className="footer-description">
+            Based in Wayanad, Kerala, India. GST and MSME registered.
+          </p>
+        </div>
 
-    <h2>
-      Connecting Markets.
-      <br />
-      <strong>Moving Possibilities.</strong>
-    </h2>
+        <nav className="footer-column" aria-label="Footer navigation">
+          <h3>Explore</h3>
+          <a href="#about">About Us</a>
+          <a href="#products">Products</a>
+          <a href="#process">How We Work</a>
+          <a href="#contact">Contact</a>
+        </nav>
 
-    <p>
-      From trusted suppliers to global buyers,
-      <br />
-      Zowexo connects opportunities across borders.
-    </p>
-  </div>
+        <div className="footer-column">
+          <h3>Reach Us</h3>
+          <p>Wayanad, Kerala, India</p>
+          <p>
+            <a href={`tel:+${WHATSAPP_NUMBER}`}>+91 80894 78135</a>
+          </p>
+          <p>
+            <a href={`mailto:${BUSINESS_EMAIL}`}>{BUSINESS_EMAIL}</a>
+          </p>
 
-  <GlobalTradeGlobe />
+          <div className="social-links">
+            <a
+              href={`https://wa.me/${WHATSAPP_NUMBER}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp
+            </a>
+            <a
+              href="https://instagram.com/zowexo_global"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </a>
+          </div>
+        </div>
 
-  <div className="global-globe-regions">
-    <span>INDIA</span>
-    <i>•</i>
-    <span>UAE</span>
-    <i>•</i>
-    <span>EUROPE</span>
-    <i>•</i>
-    <span>ASIA</span>
-    <i>•</i>
-    <span>AFRICA</span>
-    <i>•</i>
-    <span>AUSTRALIA</span>
-    <i>•</i>
-    <span>AMERICAS</span>
-  </div>
-</section>
+        <div className="copyright">
+          © {new Date().getFullYear()} Zowexo Global. All rights reserved.
+        </div>
+      </footer>
 
-      {/* FOOTER */}
-<footer className="footer">
-
-  {/* Company */}
-  <div className="footer-logo-wrap">
-  <img
-    src="/NEWLOGO.PNG"
-    alt="Zowexo Global"
-    className="footer-logo"
-  />
-</div>
-    <p>
-      Global sourcing & export.
-    </p>
-
-    <p className="footer-description">
-      Connecting reliable suppliers to trusted buyers
-      worldwide.
-    </p>
-  
-
-
-  {/* Navigation */}
-  <div className="footer-column">
-    <h3>Explore</h3>
-
-    <a href="#about">About Us</a>
-    <a href="#products">Products</a>
-    <a href="#process">How We Work</a>
-    <a href="#contact">Contact</a>
-  </div>
-
-
-  {/* Contact */}
-  <div className="-column">
-    <h3>Reach Us</h3>
-
-    <p>📍 Wayanad , Kerala, India</p>
-
-    <p>
-      📞 <a href="tel:+918089478135">+91 80894 78135</a>
-    </p>
-
-    <p>
-      ✉️ <a href="mailto:zowexoglobal@gmail.com">
-        zowexoglobal@gmail.com
+      <a
+        className="floating-whatsapp"
+        href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+          "Hello Zowexo Global, I would like to enquire about an export order.",
+        )}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Chat with Zowexo Global on WhatsApp"
+      >
+        WhatsApp
       </a>
-    </p> 
-
-    <div className="social-links">
-
-  <a
-    href="https://wa.me/918089478135"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="WhatsApp"
-  >
-    <span className="social-icon whatsapp-icon"> ◉ </span>
-    <span>WhatsApp</span>
-  </a>
-
-  <a
-    href="https://instagram.com/zowexo_global"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Instagram"
-  >
-    <span className="social-icon instagram-icon"> ◎ </span>
-    <span>Instagram</span>
-  </a>
-
-</div>
-</div>
-
-
-  {/* Copyright */}
-  <div className="copyright">
-        © {new Date().getFullYear()} Zowexo Global. All rights reserved.
-      </div>
-    </footer>
-
-  </main>
-);
+    </main>
+  );
 }
