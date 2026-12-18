@@ -89,7 +89,7 @@ export default function GlobalTradeGlobe() {
         pointColor={() => "#ffd36a"}
         pointRadius={0.45}
         pointAltitude={0.015}
-        pointLabel={(d: any) => d.name}
+        pointLabel={(d: object) => (d as { name: string }).name}
         arcsData={routes}
         arcStartLat="startLat"
         arcStartLng="startLng"
