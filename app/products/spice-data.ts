@@ -1,5 +1,6 @@
 export type SpiceProduct = {
   slug: string;
+  category: "Spices" | "Fresh Vegetables" | "Fresh Fruits";
   name: string;
   keyword: string;
   intro: string;
@@ -12,6 +13,7 @@ export type SpiceProduct = {
 export const spiceProducts: SpiceProduct[] = [
   {
     slug: "black-pepper-exporter-india",
+    category: "Spices",
     name: "Black Pepper",
     keyword: "black pepper exporter India",
     intro:
@@ -52,6 +54,7 @@ export const spiceProducts: SpiceProduct[] = [
   },
   {
     slug: "turmeric-exporter-india",
+    category: "Spices",
     name: "Turmeric",
     keyword: "turmeric exporter India",
     intro:
@@ -92,6 +95,7 @@ export const spiceProducts: SpiceProduct[] = [
   },
   {
     slug: "cardamom-exporter-india",
+    category: "Spices",
     name: "Cardamom",
     keyword: "cardamom exporter India",
     intro:
@@ -132,6 +136,7 @@ export const spiceProducts: SpiceProduct[] = [
   },
   {
     slug: "dry-ginger-exporter-india",
+    category: "Spices",
     name: "Dry Ginger",
     keyword: "dry ginger exporter India",
     intro:
@@ -172,6 +177,7 @@ export const spiceProducts: SpiceProduct[] = [
   },
   {
     slug: "red-chilli-exporter-india",
+    category: "Spices",
     name: "Red Chilli",
     keyword: "red chilli exporter India",
     intro:

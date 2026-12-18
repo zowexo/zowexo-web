@@ -2,13 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getSpiceProduct, spiceProducts } from "../spice-data";
+import { allProducts, getProduct } from "../product-data";
 
 const WHATSAPP_NUMBER = "918089478135";
 const BUSINESS_EMAIL = "zowexoglobal@gmail.com";
 
 export function generateStaticParams() {
-  return spiceProducts.map((product) => ({ slug: product.slug }));
+  return allProducts.map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({
@@ -17,7 +17,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getSpiceProduct(slug);
+  const product = getProduct(slug);
 
   if (!product) {
     return {};
@@ -34,7 +34,7 @@ export async function generateMetadata({
       product.keyword,
       `${product.name.toLowerCase()} supplier India`,
       `bulk ${product.name.toLowerCase()} export`,
-      "Indian spices exporter",
+      `${product.category.toLowerCase()} exporter India`,
       "Zowexo Global",
     ],
     alternates: { canonical: url },
@@ -69,7 +69,7 @@ export default async function SpiceProductPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const product = getSpiceProduct(slug);
+  const product = getProduct(slug);
 
   if (!product) {
     notFound();
@@ -80,9 +80,12 @@ export default async function SpiceProductPage({
   const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
     whatsappMessage,
   )}`;
-  const relatedProducts = spiceProducts.filter(
-    (item) => item.slug !== product.slug,
-  );
+  const relatedProducts = [
+    ...allProducts.filter(
+      (item) => item.category === product.category && item.slug !== product.slug,
+    ),
+    ...allProducts.filter((item) => item.category !== product.category),
+  ].slice(0, 4);
 
   return (
     <main className="product-page">
@@ -133,7 +136,7 @@ export default async function SpiceProductPage({
                 {
                   "@type": "ListItem",
                   position: 2,
-                  name: "Spices",
+                  name: product.category,
                   item: "https://www.zowexoglobal.com/#products",
                 },
                 {
@@ -173,7 +176,7 @@ export default async function SpiceProductPage({
       <section className="product-hero">
         <div className="product-hero-content">
           <p className="product-breadcrumb">
-            <Link href="/">Home</Link> / <Link href="/#products">Spices</Link> /{" "}
+            <Link href="/">Home</Link> / <Link href="/#products">{product.category}</Link> /{" "}
             {product.name}
           </p>
           <p className="product-eyebrow">MERCHANT EXPORTER · INDIA</p>
@@ -280,8 +283,8 @@ export default async function SpiceProductPage({
       </section>
 
       <section className="product-related">
-        <p className="section-label dark">MORE INDIAN SPICES</p>
-        <h2>Explore other spices</h2>
+        <p className="section-label dark">MORE PRODUCTS</p>
+        <h2>Explore other products</h2>
         <div className="related-links">
           {relatedProducts.map((item) => (
             <Link key={item.slug} href={`/products/${item.slug}/`}>
