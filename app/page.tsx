@@ -205,8 +205,8 @@ export default function Home() {
           <span>Merchant exporter based in India</span>
         </div>
         <div className="trust-item">
-          <strong>GST &amp; MSME</strong>
-          <span>Registered Indian business</span>
+          <strong>Direct sourcing</strong>
+          <span>From Kerala growers and suppliers</span>
         </div>
         <div className="trust-item">
           <strong>Clear specifications</strong>
