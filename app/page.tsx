@@ -338,6 +338,21 @@ export default function Home() {
           <Link href="/products/dry-ginger-exporter-india/">Dry ginger</Link>
           <Link href="/products/red-chilli-exporter-india/">Red chilli</Link>
         </nav>
+
+        <nav className="spice-page-links" aria-label="Vegetable product pages">
+          <span>Explore fresh vegetables:</span>
+          <Link href="/products/green-chilli-exporter-india/">Green chilli</Link>
+          <Link href="/products/okra-exporter-india/">Okra</Link>
+          <Link href="/products/drumstick-exporter-india/">Drumstick</Link>
+          <Link href="/products/onion-exporter-india/">Onion</Link>
+        </nav>
+
+        <nav className="spice-page-links" aria-label="Fruit product pages">
+          <span>Explore fresh fruits:</span>
+          <Link href="/products/banana-exporter-india/">Banana</Link>
+          <Link href="/products/pineapple-exporter-india/">Pineapple</Link>
+          <Link href="/products/mango-exporter-india/">Mango</Link>
+        </nav>
       </section>
 
       <section id="process" className="process-section">

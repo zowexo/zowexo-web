@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { spiceProducts } from "./products/spice-data";
+import { allProducts } from "./products/product-data";
 
 export const dynamic = "force-static";
 
@@ -11,7 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
-    ...spiceProducts.map((product) => ({
+    ...allProducts.map((product) => ({
       url: `https://www.zowexoglobal.com/products/${product.slug}/`,
       lastModified: new Date(),
       changeFrequency: "monthly" as const,
