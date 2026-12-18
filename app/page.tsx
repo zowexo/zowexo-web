@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const WHATSAPP_NUMBER = "918089478135";
@@ -328,6 +329,15 @@ export default function Home() {
             </div>
           </article>
         </div>
+
+        <nav className="spice-page-links" aria-label="Spice product pages">
+          <span>Explore Indian spices:</span>
+          <Link href="/products/black-pepper-exporter-india/">Black pepper</Link>
+          <Link href="/products/turmeric-exporter-india/">Turmeric</Link>
+          <Link href="/products/cardamom-exporter-india/">Cardamom</Link>
+          <Link href="/products/dry-ginger-exporter-india/">Dry ginger</Link>
+          <Link href="/products/red-chilli-exporter-india/">Red chilli</Link>
+        </nav>
       </section>
 
       <section id="process" className="process-section">
