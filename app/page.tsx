@@ -154,12 +154,12 @@ export default function Home() {
           </div>
 
           <h1 className="hero-title reveal reveal-delay-1">
-            Fresh vegetables, fruits <span>&amp; spices from Kerala, India</span>
+            Fresh vegetables, fruits <span>&amp; spices from India</span>
           </h1>
 
           <p className="hero-description reveal reveal-delay-2">
             Zowexo Global sources produce and spices from growers and suppliers
-            in Kerala and coordinates grading, packing and export documentation
+            across India and coordinates grading, packing and export documentation
             for international buyers. Tell us the product, quantity and
             destination port — we will confirm availability, packing options
             and a quotation.
@@ -206,7 +206,7 @@ export default function Home() {
         </div>
         <div className="trust-item">
           <strong>Direct sourcing</strong>
-          <span>From Kerala growers and suppliers</span>
+          <span>From growers and suppliers across India</span>
         </div>
         <div className="trust-item">
           <strong>Clear specifications</strong>
@@ -224,7 +224,7 @@ export default function Home() {
         <div className="about-grid">
           <div>
             <h2>
-              A Kerala merchant exporter,
+              An India-based merchant exporter,
               <br />
               <span>built for clear trade.</span>
             </h2>
@@ -233,8 +233,8 @@ export default function Home() {
           <div>
             <p>
               Zowexo Global is a merchant exporter based in Wayanad, Kerala,
-              India, led by Niyas M. We buy from growers and suppliers,
-              coordinate quality checks, grading and packing, and arrange
+              India, led by Niyas M. We buy from growers and suppliers across
+              India, coordinate quality checks, grading and packing, and arrange
               export documentation and shipment to the buyer&apos;s destination
               port.
             </p>
@@ -358,7 +358,7 @@ export default function Home() {
           <h2>
             Looking for produce or spices
             <br />
-            <span>from Kerala?</span>
+            <span>from India?</span>
           </h2>
           <p>
             Share your product, quantity, packing preference and destination
@@ -526,7 +526,7 @@ export default function Home() {
           </h2>
           <p>
             We focus on clear specifications, honest availability checks and
-            written quotations for vegetables, fruits and spices from Kerala,
+            written quotations for vegetables, fruits and spices sourced across
             India.
           </p>
         </div>

@@ -18,19 +18,19 @@ const geistMono = Geist_Mono({
 });
 
 const title =
-  "Zowexo Global | Kerala Exporter of Fresh Vegetables, Fruits & Spices from India";
+  "Zowexo Global | India Exporter of Fresh Vegetables, Fruits & Spices";
 const description =
-  "Zowexo Global is a merchant exporter in Wayanad, Kerala, supplying fresh vegetables, fruits and spices from India. Request a quote with product, quantity and destination port.";
+  "Zowexo Global is a merchant exporter based in Wayanad, Kerala, sourcing fresh vegetables, fruits and spices from across India. Request a quote with product, quantity and destination port.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.zowexoglobal.com"),
   title,
   description,
   keywords: [
-    "Kerala exporter",
+    "India exporter",
     "fresh vegetables exporter India",
     "fresh fruits exporter India",
-    "spices exporter Kerala",
+    "spices exporter India",
     "merchant exporter Wayanad",
     "Zowexo Global",
   ],
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
         url: "/global-trade.PNG",
         width: 1672,
         height: 941,
-        alt: "Zowexo Global — vegetables, fruits and spices from Kerala, India",
+        alt: "Zowexo Global — vegetables, fruits and spices from India",
       },
     ],
   },
