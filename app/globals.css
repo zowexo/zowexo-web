@@ -3650,3 +3650,56 @@ textarea:focus-visible {
     padding: 72px 6vw;
   }
 }
+
+/* Premium homepage hero gradient — 23 Dec 2026 */
+.hero-visual .hero-image {
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(35, 4, 22, 0.99) 0%,
+      rgba(42, 5, 24, 0.97) 24%,
+      rgba(49, 7, 27, 0.90) 42%,
+      rgba(58, 10, 30, 0.68) 58%,
+      rgba(66, 14, 32, 0.34) 74%,
+      rgba(66, 14, 32, 0.08) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(35, 4, 22, 0.28) 0%,
+      rgba(35, 4, 22, 0) 34%,
+      rgba(35, 4, 22, 0.18) 72%,
+      rgba(35, 4, 22, 0.58) 100%
+    ),
+    url("/global-trade.PNG") !important;
+  background-size: cover !important;
+  background-position: center right !important;
+  background-repeat: no-repeat !important;
+}
+
+.hero-description {
+  color: rgba(246, 239, 228, 0.9);
+}
+
+.hero-trust {
+  color: rgba(246, 239, 228, 0.82);
+}
+
+@media (max-width: 800px) {
+  .hero-visual .hero-image {
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(35, 4, 22, 0.97) 0%,
+        rgba(42, 5, 24, 0.92) 52%,
+        rgba(49, 7, 27, 0.72) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(35, 4, 22, 0.22) 0%,
+        rgba(35, 4, 22, 0.08) 42%,
+        rgba(35, 4, 22, 0.66) 100%
+      ),
+      url("/global-trade.PNG") !important;
+    background-position: 68% center !important;
+  }
+}
